@@ -123,7 +123,7 @@ filed = 2026-09-06      # a bare TOML date, not a string
 updated = 2026-09-06    # optional; when the item was last re-argued (set by `move` to another bucket)
 gate = "..."            # optional; the bar the work has to clear
 blocked_on = "..."      # required for `later` (unless a dependency is), forbidden elsewhere
-milestone = "beta"      # optional; the milestone it is due for, declared in roadmap.toml
+milestone = ["beta"]    # optional; the milestones it is due for, declared in roadmap.toml
 depends_on = ["other"]  # optional; item or milestone ids that must come first (keep it above [refs])
 supersedes = "old"      # optional; the declined item this one tries again
 

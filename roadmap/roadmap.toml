@@ -3,7 +3,7 @@
 # The roadmap release this repo runs, when its package.json doesn't pin the
 # package. `roadmap init` sets it, `roadmap update` moves it, and the GitHub
 # Action runs it.
-version = "2.1.0"
+version = "3.0.0"
 
 # What refs resolve against, relative to this directory. Default: the repo root.
 # root = ".."
