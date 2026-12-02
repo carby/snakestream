@@ -1,10 +1,11 @@
 +++
 id = "support-python-315"
 title = "Test on Python 3.15 in CI"
-bucket = "now"
-rank = 1
 filed = 2026-10-09
 gate = "CPython 3.15.0 final is released and installable through uv"
+closed = 2026-12-02
+outcome = "shipped"
+shipped_as = "add-python-315-ci-legs"
 
 [refs]
 files = [".github/workflows/check.yml", ".github/workflows/deliver.yml"]
@@ -33,5 +34,12 @@ Out of scope: raising `requires-python` or ruff's `target-version`. Either one
 drops 3.14, which is a separate decision, like the earlier floor sequence
 (`python-floor-sequence` in `done.md`).
 
-The gate is the 3.15.0 final release. On 2026-10-09 uv offered only
-`3.15.0rc2`, which is enough to trial the legs before then but not to ship them.
+Outcome (2026-12-02): the gate is met. The `add-python-315-ci-legs` legs
+landed on 2026-10-09 against a release candidate, and CI run 46860465980
+resolved both `3.15` and `3.15t` to CPython **3.15.2 final** through setup-uv,
+with all four `code_check` legs and both smoke-test legs green. `ty`, pip-audit
+and the coverage gate moved to the `3.15` leg. `install_smoke_test` and
+`deliver.yml` test **both** versions (`["3.14", "3.15"]`) rather than moving to
+3.15, since the supported set is both, and neither gets a free-threaded leg: the
+distribution is a pure-Python, dependency-free wheel, so that leg would install a
+byte-identical artifact (`install-smoke-test` spec).
