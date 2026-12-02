@@ -48,9 +48,9 @@ work is done. **Close it in the same branch as the code**, so it moves to
 
 *No open item depends on another or on a milestone, so there is no chart.*
 
-### Now (1)
+### Now (0)
 
-1. [Test on Python 3.15 in CI](items/support-python-315.md) — filed 2026-10-09<br>  **Gate:** CPython 3.15.0 final is released and installable through uv
+*Empty.*
 
 ### Next (0)
 
